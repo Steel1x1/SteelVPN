@@ -4,198 +4,501 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090810">
+<meta name="theme-color" content="#000000">
 <title>SteelVPN</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090810;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;padding-bottom:90px}
-header{padding:25px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292036}
-.logo{font-size:24px;font-weight:900}
-.logo span{color:#a879ff}
-.badge{color:#b99aff;background:#25183d;padding:8px 13px;border-radius:20px;font-size:12px}
-main{padding:20px;max-width:650px;margin:auto}
-h1{font-size:30px;margin:12px 0}
-.subtitle{color:#a89bb9;font-size:16px;line-height:1.6}
-.card{background:#171321;border:1px solid #39264f;border-radius:25px;padding:24px;margin:20px 0}
-.card h2{font-size:22px;margin:0 0 16px}
-.status{text-align:center;padding:15px 0}
-.circle{width:155px;height:155px;border:6px solid #7543bd;border-radius:50%;margin:25px auto;display:flex;align-items:center;justify-content:center;font-size:48px;color:#b99aff;box-shadow:0 0 35px #7139b533}
-.status-text{color:#b99aff;font-size:20px;font-weight:900}
-.muted{color:#a89bb9}
-button,select{font:inherit}
-.primary{width:100%;border:0;border-radius:18px;padding:19px;background:linear-gradient(110deg,#9560f4,#5932b1);color:white;font-weight:900;font-size:17px;margin-top:18px}
-select{width:100%;padding:18px;background:#0d0b14;border:1px solid #65428a;border-radius:15px;color:white;font-size:17px;margin-top:12px}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.info{background:#211a2d;padding:20px;border-radius:20px}
-.info strong{font-size:23px;display:block;margin-bottom:12px}
-.info small{color:#aa9db9;font-size:14px}
-.plan{background:#24183b;color:#b99aff;padding:15px;border-radius:25px;font-weight:bold}
-.device{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #30253e}
-.setting{padding:17px 0;border-bottom:1px solid #30253e;display:flex;justify-content:space-between;align-items:center}
-.switch{accent-color:#9560f4;width:22px;height:22px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#15111f;border-top:1px solid #39264f;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));z-index:5}
-.nav button{background:none;border:0;color:#91869e;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:5px}
-.nav button span{font-size:22px}
-.nav button.active{color:#b58bff}
-.page{display:none}
-.page.active{display:block}
-.note{font-size:13px;color:#8f829e;line-height:1.5}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  padding-bottom: 100px;
+}
+
+header {
+  padding: 23px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252525;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: #a879ff;
+}
+
+.badge {
+  color: #bda2ff;
+  background: #15101d;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+main {
+  padding: 20px;
+  max-width: 650px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+h2 {
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+
+.subtitle, .muted {
+  color: #999;
+  line-height: 1.6;
+}
+
+.card {
+  background: #050505;
+  border: 1px solid #292929;
+  border-radius: 22px;
+  padding: 23px;
+  margin: 20px 0;
+}
+
+.status {
+  text-align: center;
+  padding: 12px 0 25px;
+}
+
+.status-text {
+  color: #b995ff;
+  font-size: 19px;
+  font-weight: 900;
+  margin-top: 20px;
+}
+
+.status-icon {
+  font-size: 55px;
+  margin: 22px 0;
+  color: #b995ff;
+}
+
+.note {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Переливающаяся обводка */
+
+@keyframes borderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.glow-button {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#050505,#050505) padding-box,
+    linear-gradient(
+      100deg,
+      #7138c9,
+      #ffffff,
+      #9b64ff,
+      #ffffff,
+      #7138c9
+    ) border-box;
+  background-size: 100% 100%, 200% 100%;
+  animation: borderFlow 4s linear infinite;
+  color: white;
+  border-radius: 16px;
+  padding: 17px;
+  font-size: 16px;
+  font-weight: 800;
+  width: 100%;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.glow-button:active {
+  transform: scale(.98);
+}
+
+select {
+  width: 100%;
+  padding: 17px;
+  background: #050505;
+  color: white;
+  border: 1px solid #7952ad;
+  border-radius: 14px;
+  font-size: 16px;
+  margin: 12px 0;
+}
+
+select:focus {
+  outline: 1px solid #b995ff;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.info {
+  background: #101010;
+  border: 1px solid #292929;
+  padding: 17px;
+  border-radius: 16px;
+}
+
+.info strong {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.info small {
+  color: #999;
+  font-size: 13px;
+}
+
+.plan {
+  padding: 16px;
+  border: 1px solid #7952ad;
+  border-radius: 13px;
+  color: #c4a5ff;
+  font-weight: 900;
+}
+
+.device, .setting {
+  padding: 17px 0;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.switch {
+  accent-color: #a879ff;
+  width: 21px;
+  height: 21px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: appear .25s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(5px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+/* Нижняя навигация */
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #050505;
+  border-top: 1px solid #292929;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+  z-index: 5;
+}
+
+.nav button {
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.nav button span {
+  font-size: 23px;
+}
+
+.nav button.active {
+  color: #b995ff;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">Steel<span>VPN</span></div>
-<div class="badge">DEMO v1.1</div>
+  <div class="logo">Steel<span>VPN</span></div>
+  <div class="badge">DEMO v2.0</div>
 </header>
 
 <main>
 
+<!-- ГЛАВНАЯ -->
+
 <section class="page active" id="home">
+
 <h1>Главная</h1>
 <p class="subtitle">Добро пожаловать в SteelVPN.</p>
 
 <div class="card">
-<div class="status">
-<div class="muted">СОСТОЯНИЕ ПОДКЛЮЧЕНИЯ</div>
-<div class="circle">⬡</div>
-<div class="status-text" id="status">НЕ ПОДКЛЮЧЕНО</div>
-<p class="muted" id="description">Демонстрационный режим</p>
-</div>
 
-<h2>🌍 Выбор сервера</h2>
-<select id="country">
-<option value="Германия">🇩🇪 Германия</option>
-<option value="Нидерланды">🇳🇱 Нидерланды</option>
-<option value="Франция">🇫🇷 Франция</option>
-<option value="США">🇺🇸 США</option>
-<option value="Великобритания">🇬🇧 Великобритания</option>
-</select>
+  <div class="status">
+    <div class="muted">СОСТОЯНИЕ ПОДКЛЮЧЕНИЯ</div>
 
-<button class="primary" id="connect" onclick="toggleConnection()">Попробовать подключение</button>
-<p class="note">Демонстрация интерфейса. Реальное VPN-соединение не создаётся.</p>
+    <div class="status-icon">⬡</div>
+
+    <div class="status-text" id="status">
+      НЕ ПОДКЛЮЧЕНО
+    </div>
+
+    <p class="muted" id="description">
+      Выбери сервер для подключения
+    </p>
+  </div>
+
+  <h2>🌍 Выбор сервера</h2>
+
+  <select id="country">
+    <option value="Германия">🇩🇪 Германия</option>
+    <option value="Нидерланды">🇳🇱 Нидерланды</option>
+    <option value="Франция">🇫🇷 Франция</option>
+    <option value="США">🇺🇸 США</option>
+    <option value="Великобритания">🇬🇧 Великобритания</option>
+  </select>
+
+  <button class="glow-button" id="connect"
+  onclick="toggleConnection()">
+    Попробовать подключение
+  </button>
+
+  <p class="note">
+    DEMO MODE — реальное VPN-соединение пока не настроено.
+  </p>
+
 </div>
 
 <div class="card">
-<h2>⚡ Возможности SteelVPN</h2>
-<p class="muted">• Выбор локаций</p>
-<p class="muted">• Управление подключением</p>
-<p class="muted">• Личный кабинет</p>
-<p class="muted">• Настройки приложения</p>
+  <h2>SteelVPN</h2>
+  <p class="muted">Your internet. Your rules.</p>
+  <p class="muted">Твой интернет — твои правила.</p>
 </div>
+
 </section>
+
+<!-- АККАУНТ -->
 
 <section class="page" id="account">
+
 <h1>Мой аккаунт</h1>
-<p class="subtitle">Вся информация о твоём SteelVPN.</p>
+<p class="subtitle">Информация о твоём SteelVPN.</p>
 
 <div class="card">
-<h2>💎 Моя подписка</h2>
-<p class="muted">Текущий тариф</p>
-<div class="plan">DEMO PLAN</div>
-<p class="muted">Тестовый аккаунт SteelVPN</p>
-<p class="note">Платные подписки пока не подключены.</p>
-</div>
-
-<div class="card">
-<h2>📊 Информация</h2>
-<div class="info-grid">
-<div class="info"><strong>DEMO</strong><small>Статус сервиса</small></div>
-<div class="info"><strong>WireGuard</strong><small>Планируемый протокол</small></div>
-<div class="info"><strong>5</strong><small>Демо-локаций</small></div>
-<div class="info"><strong>v1.1</strong><small>Версия интерфейса</small></div>
-</div>
+  <h2>💎 Моя подписка</h2>
+  <p class="muted">Текущий тариф</p>
+  <div class="plan">DEMO PLAN</div>
+  <p class="muted">Тестовый аккаунт SteelVPN</p>
+  <p class="note">Платные подписки пока не подключены.</p>
 </div>
 
 <div class="card">
-<h2>📱 Мои устройства</h2>
-<div class="device">
-<div><strong>📱 iPhone</strong><br><span class="muted">Интерфейс управления</span></div>
-<span class="badge">DEMO</span>
+  <h2>📊 Информация</h2>
+
+  <div class="info-grid">
+    <div class="info">
+      <strong>DEMO</strong>
+      <small>Статус сервиса</small>
+    </div>
+
+    <div class="info">
+      <strong>WireGuard</strong>
+      <small>Планируемый протокол</small>
+    </div>
+
+    <div class="info">
+      <strong>5</strong>
+      <small>Демо-локаций</small>
+    </div>
+
+    <div class="info">
+      <strong>v2.0</strong>
+      <small>Версия интерфейса</small>
+    </div>
+  </div>
 </div>
+
+<div class="card">
+  <h2>📱 Мои устройства</h2>
+
+  <div class="device">
+    <div>
+      <strong>📱 iPhone</strong>
+      <br>
+      <span class="muted">Устройство управления</span>
+    </div>
+    <span class="badge">DEMO</span>
+  </div>
 </div>
+
 </section>
 
+<!-- НАСТРОЙКИ -->
+
 <section class="page" id="settings">
+
 <h1>Настройки</h1>
-<p class="subtitle">Настрой приложение SteelVPN под себя.</p>
+<p class="subtitle">Настрой SteelVPN под себя.</p>
 
 <div class="card">
-<h2>⚙️ Основные настройки</h2>
-<div class="setting">
-<span>Уведомления</span>
-<input class="switch" type="checkbox" checked>
-</div>
-<div class="setting">
-<span>Автоподключение</span>
-<input class="switch" type="checkbox">
-</div>
-<div class="setting">
-<span>Звуки приложения</span>
-<input class="switch" type="checkbox">
-</div>
-<div class="setting">
-<span>Тёмная тема</span>
-<input class="switch" type="checkbox" checked>
-</div>
-</div>
+  <h2>⚙️ Основные настройки</h2>
 
-<div class="card">
-<h2>🔐 Безопасность</h2>
-<div class="setting">
-<span>Защита DNS</span>
-<input class="switch" type="checkbox">
-</div>
-<div class="setting">
-<span>Kill Switch</span>
-<input class="switch" type="checkbox">
-</div>
-<p class="note">Эти переключатели пока демонстрационные и не изменяют сетевые настройки устройства.</p>
+  <div class="setting">
+    <span>Уведомления</span>
+    <input class="switch" type="checkbox" checked>
+  </div>
+
+  <div class="setting">
+    <span>Автоподключение</span>
+    <input class="switch" type="checkbox">
+  </div>
+
+  <div class="setting">
+    <span>Звуки приложения</span>
+    <input class="switch" type="checkbox">
+  </div>
+
+  <div class="setting">
+    <span>Тёмная тема</span>
+    <input class="switch" type="checkbox" checked>
+  </div>
 </div>
 
 <div class="card">
-<h2>ℹ️ О приложении</h2>
-<p class="muted">SteelVPN v1.1</p>
-<p class="muted">Your internet. Your rules.</p>
-<p class="note">Cross-platform VPN interface.</p>
+  <h2>🔐 Безопасность</h2>
+
+  <div class="setting">
+    <span>Защита DNS</span>
+    <input class="switch" type="checkbox">
+  </div>
+
+  <div class="setting">
+    <span>Kill Switch</span>
+    <input class="switch" type="checkbox">
+  </div>
+
+  <p class="note">
+    Демонстрационные переключатели. Они пока не меняют
+    реальные сетевые настройки.
+  </p>
 </div>
+
+<div class="card">
+  <h2>ℹ️ О приложении</h2>
+  <p class="muted">SteelVPN v2.0</p>
+  <p class="muted">Your internet. Your rules.</p>
+  <p class="note">Cross-platform VPN interface.</p>
+</div>
+
 </section>
 
 </main>
 
+<!-- НАВИГАЦИЯ -->
+
 <nav class="nav">
-<button class="active" onclick="showPage('home',this)"><span>⌂</span>Главная</button>
-<button onclick="showPage('account',this)"><span>💎</span>Аккаунт</button>
-<button onclick="showPage('settings',this)"><span>⚙️</span>Настройки</button>
+
+<button class="active" onclick="showPage('home',this)">
+  <span>⌂</span>
+  Главная
+</button>
+
+<button onclick="showPage('account',this)">
+  <span>💎</span>
+  Аккаунт
+</button>
+
+<button onclick="showPage('settings',this)">
+  <span>⚙️</span>
+  Настройки
+</button>
+
 </nav>
 
 <script>
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-window.scrollTo(0,0);
+
+function showPage(id,btn) {
+
+  document.querySelectorAll('.page')
+    .forEach(p => p.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav button')
+    .forEach(b => b.classList.remove('active'));
+
+  btn.classList.add('active');
+
+  window.scrollTo(0,0);
 }
 
-let connected=false;
+let connected = false;
 
-function toggleConnection(){
-connected=!connected;
-const status=document.getElementById('status');
-const description=document.getElementById('description');
-const button=document.getElementById('connect');
+function toggleConnection() {
 
-if(connected){
-status.textContent='ДЕМО-ПОДКЛЮЧЕНО';
-description.textContent='Выбран сервер: '+document.getElementById('country').value;
-button.textContent='Отключить';
-}else{
-status.textContent='НЕ ПОДКЛЮЧЕНО';
-description.textContent='Демонстрационный режим';
-button.textContent='Попробовать подключение';
+  connected = !connected;
+
+  const status = document.getElementById('status');
+  const description = document.getElementById('description');
+  const button = document.getElementById('connect');
+  const country = document.getElementById('country');
+
+  if(connected) {
+
+    status.textContent = 'ДЕМО-ПОДКЛЮЧЕНО';
+
+    description.textContent =
+      'Выбран сервер: ' + country.value;
+
+    button.textContent = 'Отключить';
+
+  } else {
+
+    status.textContent = 'НЕ ПОДКЛЮЧЕНО';
+
+    description.textContent =
+      'Выбери сервер для подключения';
+
+    button.textContent = 'Попробовать подключение';
+
+  }
 }
-}
+
 </script>
 
 </body>
