@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SteelVPN</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#090810;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+}
+header{
+padding:25px;
+font-size:25px;
+font-weight:bold;
+letter-spacing:3px;
+color:#c4a5ff;
+}
+main{padding:65px 20px}
+h1{font-size:43px;margin-bottom:12px}
+h1 span{color:#9b70ff}
+p{color:#aaa1bb;line-height:1.6}
+.card{
+max-width:380px;
+margin:35px auto;
+padding:28px;
+background:#171322;
+border:1px solid #55358a;
+border-radius:20px;
+box-shadow:0 0 35px #51258b33;
+}
+.shield{
+font-size:65px;
+color:#b99aff;
+margin:10px;
+}
+button{
+border:0;
+border-radius:12px;
+padding:15px 25px;
+background:linear-gradient(90deg,#8b5cf6,#6034b5);
+color:white;
+font-size:16px;
+font-weight:bold;
+}
+button:active{opacity:.8}
+.status{color:#b99aff;margin:20px}
+footer{
+padding:30px;
+color:#777;
+font-size:12px;
+}
+</style>
+</head>
+<body>
+<header>STEELVPN</header>
+<main>
+<div class="shield">⬡</div>
+<h1>Your internet.<br><span>Your rules.</span></h1>
+<p>Современный VPN-проект<br>для всех твоих устройств.</p>
+
+<div class="card">
+<h2>SteelVPN</h2>
+<p>Твоя приватность начинается здесь.</p>
+<div class="status" id="status">
+DEMO VERSION
+</div>
+<button onclick="showStatus()">
+Explore SteelVPN
+</button>
+</div>
+</main>
+<footer>
+STEELVPN © 2026<br>
+PROJECT MVP · WORK IN PROGRESS
+</footer>
+<script>
+function showStatus(){
+document.getElementById("status").textContent=
+"VPN SERVICE — COMING SOON";
+}
+</script>
+</body>
+</html>
